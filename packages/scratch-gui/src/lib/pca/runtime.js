@@ -77,7 +77,8 @@ export const pcaFilterLibrary = items => {
     return items.filter(item => !TRADEMARKED_NAME.test(item.name || ''));
 };
 
-// Tag buttons for the art packs (library-packs/): every pack entry carries one.
+// Tag buttons for the art packs (library-packs/) and our own artwork
+// (library-custom/, patch 14): every such entry carries one.
 const PCA_LIBRARY_TAGS = [
     {
         tag: 'platformer',
@@ -93,6 +94,14 @@ const PCA_LIBRARY_TAGS = [
             defaultMessage: 'Halloween',
             description: 'Tag for filtering a library for Halloween art',
             id: 'pca.libraryTags.halloween'
+        }
+    },
+    {
+        tag: 'pca assets',
+        intlLabel: {
+            defaultMessage: 'PCA Assets',
+            description: 'Tag for filtering a library for the artwork drawn for our clubs',
+            id: 'pca.libraryTags.pcaAssets'
         }
     }
 ];

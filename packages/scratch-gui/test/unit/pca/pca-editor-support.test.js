@@ -10,6 +10,7 @@ import backdropLibraryContent from '../../../src/lib/libraries/backdrops.json';
 import backdropTags from '../../../src/lib/libraries/backdrop-tags';
 import spriteTags from '../../../src/lib/libraries/sprite-tags';
 import pcaLibraryPacks, {pcaLibraryPackCredits} from '../../../src/lib/pca/library-packs';
+import pcaLibraryCustom from '../../../src/lib/pca/library-custom';
 import {
     getPcaRuntime,
     pcaFilterExtensions,
@@ -309,5 +310,19 @@ describe('PCA art packs in the library', () => {
 
         setPcaRuntime(null);
         expect(pcaLibraryTags(spriteTags, sprites)).toBe(spriteTags);
+    });
+
+    test('our own artwork is listed under the PCA Assets tag (patch 14)', () => {
+        expect(pcaLibraryCustom.sprites.map(sprite => sprite.name))
+            .toEqual(['Pet Bowl', 'Traffic Light', 'Crossing Light']);
+        expect(pcaLibraryCustom.costumes).toHaveLength(12);
+        for (const entry of pcaLibraryCustom.sprites.concat(pcaLibraryCustom.costumes)) {
+            expect(entry.tags[0]).toBe('pca assets');
+            expect(entry.isPublic).toBe(true);
+        }
+        setPcaRuntime({features: {library: {source: 'local'}}});
+        const sprites = mergeDynamicAssets(spriteLibraryContent, pcaLibraryCustom.sprites).data;
+        expect(pcaLibraryTags(spriteTags, sprites).map(button => button.tag)).toContain('pca assets');
+        setPcaRuntime(null);
     });
 });
