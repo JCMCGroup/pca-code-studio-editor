@@ -24,7 +24,10 @@ const builtinExtensions = {
     makeymakey: () => require('../extensions/scratch3_makeymakey'),
     boost: () => require('../extensions/scratch3_boost'),
     gdxfor: () => require('../extensions/scratch3_gdx_for'),
-    faceSensing: () => require('../extensions/scratch3_face_sensing')
+    faceSensing: () => require('../extensions/scratch3_face_sensing'),
+    // PCA Robot Arm. Must stay built-in (main thread): the Web Serial and Web Bluetooth
+    // choosers need the user's click on the connection modal's Connect button.
+    robotArm: () => require('../extensions/scratch3_robot_arm')
 };
 
 /**

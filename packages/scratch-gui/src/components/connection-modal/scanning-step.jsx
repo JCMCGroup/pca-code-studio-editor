@@ -6,6 +6,7 @@ import classNames from 'classnames';
 import BalancedFormattedMessage from '../../containers/balanced-formatted-message.jsx';
 import Box from '../box/box.jsx';
 import PeripheralTile from './peripheral-tile.jsx';
+import AddressTile from './address-tile.jsx';
 import Dots from './dots.jsx';
 
 import enterUpdateIcon from './icons/enter-update.svg';
@@ -36,16 +37,28 @@ const ScanningStep = props => {
                     </div>
                 ) : (
                     <div className={styles.peripheralTilePane}>
-                        {props.peripheralList.map(peripheral =>
-                            (<PeripheralTile
+                        {props.peripheralList.map(peripheral => {
+                            if (props.connectsInBrowser && props.onConnectingAtAddress &&
+                                    peripheral.peripheralId === 'wifi') {
+                                return (<AddressTile
+                                    connectionSmallIconURL={props.connectionSmallIconURL}
+                                    helpMessage={props.wifiAddressMessage}
+                                    key={peripheral.peripheralId}
+                                    name={peripheral.name}
+                                    storageKey={`${props.title}.wifiAddress`}
+                                    onConnectingAtAddress={props.onConnectingAtAddress}
+                                />);
+                            }
+                            return (<PeripheralTile
                                 connectionSmallIconURL={props.connectionSmallIconURL}
+                                hideSignalStrength={props.connectsInBrowser}
                                 key={peripheral.peripheralId}
                                 name={peripheral.name}
                                 peripheralId={peripheral.peripheralId}
                                 rssi={peripheral.rssi}
                                 onConnecting={props.onConnecting}
-                            />)
-                        )}
+                            />);
+                        })}
                     </div>
                 )
             ) : (
@@ -65,14 +78,14 @@ const ScanningStep = props => {
         </Box>
         <Box className={styles.bottomArea}>
             <Box className={classNames(styles.bottomAreaItem, styles.instructions)}>
-                {(props.scanning || props.peripheralList.length > 0) && (
+                {(props.scanning || props.peripheralList.length > 0) && (props.instructions || (
                     // Show this message if we're still scanning OR if we've found devices
                     <FormattedMessage
                         defaultMessage="Select your device in the list above."
                         description="Prompt for choosing a device to connect to"
                         id="gui.connection.scanning.instructions"
                     />
-                )}
+                ))}
                 {showUpdate && (
                     // Show this message if we're done scanning AND we can update
                     // Note that it's possible the list includes devices but does not include the desired device,
@@ -127,7 +140,10 @@ const ScanningStep = props => {
 
 ScanningStep.propTypes = {
     connectionSmallIconURL: PropTypes.string,
+    connectsInBrowser: PropTypes.bool,
+    instructions: PropTypes.node,
     onConnecting: PropTypes.func,
+    onConnectingAtAddress: PropTypes.func,
     onRefresh: PropTypes.func,
     onUpdatePeripheral: PropTypes.func,
     peripheralList: PropTypes.arrayOf(PropTypes.shape({
@@ -135,7 +151,9 @@ ScanningStep.propTypes = {
         rssi: PropTypes.number,
         peripheralId: PropTypes.string
     })),
-    scanning: PropTypes.bool.isRequired
+    scanning: PropTypes.bool.isRequired,
+    title: PropTypes.string,
+    wifiAddressMessage: PropTypes.node
 };
 
 ScanningStep.defaultProps = {

@@ -446,3 +446,52 @@
     height: 60%;
     width: inherit;
 }
+
+/* Address tile (Robot Arm over Wi-Fi): a peripheral tile with its own address field. */
+.address-tile {
+    width: 100%;
+    margin-bottom: 0.5rem;
+}
+
+.address-tile .peripheral-tile {
+    margin-bottom: 0.25rem;
+}
+
+.address-input {
+    width: 9.5rem;
+    padding: 0.5rem;
+    border: 1px solid $ui-black-transparent;
+    border-radius: 0.25rem;
+    font-size: 0.85rem;
+    color: $text-primary;
+}
+
+[dir="ltr"] .address-input {
+    margin-right: 0.5rem;
+}
+
+[dir="rtl"] .address-input {
+    margin-left: 0.5rem;
+}
+
+.address-input:focus {
+    outline: none;
+    border-color: $motion-primary;
+}
+
+.peripheral-tile button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.address-help {
+    padding: 0 0.5rem;
+    font-size: 0.75rem;
+    color: $text-primary;
+}
+
+.error-detail {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: normal;
+}

@@ -29,6 +29,11 @@ const ErrorStep = props => (
                     description="The device connection process has encountered an error."
                     id="gui.connection.error.errorMessage"
                 />
+                {props.errorMessage && (
+                    <div className={styles.errorDetail}>
+                        {props.errorMessage}
+                    </div>
+                )}
             </div>
             <Dots
                 error
@@ -71,6 +76,7 @@ const ErrorStep = props => (
 
 ErrorStep.propTypes = {
     connectionIconURL: PropTypes.string.isRequired,
+    errorMessage: PropTypes.string,
     onHelp: PropTypes.func,
     onScanning: PropTypes.func
 };

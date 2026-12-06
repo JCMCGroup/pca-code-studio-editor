@@ -19,6 +19,11 @@ import translateInsetIconURL from './translate/translate-small.png';
 import makeymakeyIconURL from './makeymakey/makeymakey.png';
 import makeymakeyInsetIconURL from './makeymakey/makeymakey-small.svg';
 
+import robotArmIconURL from './robotArm/robot-arm.png';
+import robotArmInsetIconURL from './robotArm/robot-arm-small.svg';
+import robotArmConnectionIconURL from './robotArm/robot-arm-illustration.svg';
+import robotArmConnectionSmallIconURL from './robotArm/robot-arm-small-connection.svg';
+
 import microbitIconURL from './microbit/microbit.png';
 import microbitInsetIconURL from './microbit/microbit-small.svg';
 import microbitConnectionIconURL from './microbit/microbit-illustration.svg';
@@ -190,6 +195,67 @@ export default [
         featured: true
     },
     {
+        name: (
+            <FormattedMessage
+                defaultMessage="Robot Arm"
+                description="Name for the 'Robot Arm' extension"
+                id="gui.extension.robotArm.name"
+            />
+        ),
+        extensionId: 'robotArm',
+        collaborator: 'Pixel Creators Academy',
+        iconURL: robotArmIconURL,
+        insetIconURL: robotArmInsetIconURL,
+        description: (
+            <FormattedMessage
+                defaultMessage="Control a robot arm with your code. Connect with a USB cable, Bluetooth or Wi-Fi."
+                description="Description for the 'Robot Arm' extension"
+                id="gui.extension.robotArm.description"
+            />
+        ),
+        featured: true,
+        disabled: false,
+        bluetoothRequired: false,
+        internetConnectionRequired: false,
+        launchPeripheralConnectionFlow: true,
+        useAutoScan: false,
+        // Connects from the browser itself (Web Serial, Web Bluetooth, WebSocket): no Scratch Link.
+        connectsInBrowser: true,
+        connectionIconURL: robotArmConnectionIconURL,
+        connectionSmallIconURL: robotArmConnectionSmallIconURL,
+        prescanMessage: (
+            <FormattedMessage
+                // eslint-disable-next-line @stylistic/max-len
+                defaultMessage="Plug the robot arm into your Chromebook with its USB cable (or switch it on to use Bluetooth), then pick how to connect."
+                description="Prompt before choosing how to connect to the robot arm"
+                id="gui.extension.robotArm.prescanMessage"
+            />
+        ),
+        scanBeginMessage: (
+            <FormattedMessage
+                defaultMessage="Choose a connection. USB cable works best."
+                description="Shown above the list of ways to connect to the robot arm"
+                id="gui.extension.robotArm.scanBeginMessage"
+            />
+        ),
+        connectingMessage: (
+            <FormattedMessage
+                // eslint-disable-next-line @stylistic/max-len
+                defaultMessage="Connecting to the robot arm… If the USB list is empty, check the cable is plugged in and the arm's batteries are switched on."
+                description="Message shown while connecting to the robot arm"
+                id="gui.extension.robotArm.connectingMessage"
+            />
+        ),
+        wifiAddressMessage: (
+            <FormattedMessage
+                // eslint-disable-next-line @stylistic/max-len
+                defaultMessage="Type the robot arm's Wi-Fi address (for example 192.168.4.1). Your teacher can find it by plugging the arm in with USB."
+                description="Help text for the robot arm's Wi-Fi address field"
+                id="gui.extension.robotArm.wifiAddressMessage"
+            />
+        )
+    },
+    {
         name: 'micro:bit',
         extensionId: 'microbit',
         collaborator: 'micro:bit',
@@ -346,6 +412,7 @@ export default [
         prescanMessage: (
             <FormattedMessage
                 // eslint-disable-next-line @stylistic/max-len
+                // eslint-disable-next-line @stylistic/max-len
                 defaultMessage="Press the button on your LEGO BOOST, then press the button below to start searching for your device."
                 description="Prompt before searching for a LEGO BOOST"
                 id="gui.extension.boost.prescanMessage"
@@ -391,6 +458,7 @@ export default [
         connectionTipIconURL: wedo2ConnectionTipIconURL,
         prescanMessage: (
             <FormattedMessage
+                // eslint-disable-next-line @stylistic/max-len
                 // eslint-disable-next-line @stylistic/max-len
                 defaultMessage="Press the button on your LEGO WeDo 2.0, then press the button below to start searching for your device."
                 description="Prompt before searching for a LEGO WeDo 2.0"

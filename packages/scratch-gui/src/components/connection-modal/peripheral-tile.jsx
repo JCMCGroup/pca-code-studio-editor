@@ -39,7 +39,7 @@ class PeripheralTile extends React.Component {
                     </Box>
                 </Box>
                 <Box className={styles.peripheralTileWidgets}>
-                    <Box className={styles.signalStrengthMeter}>
+                    {!this.props.hideSignalStrength && <Box className={styles.signalStrengthMeter}>
                         <div
                             className={classNames(styles.signalBar, {
                                 [styles.greenBar]: this.props.rssi > -80
@@ -60,7 +60,7 @@ class PeripheralTile extends React.Component {
                                 [styles.greenBar]: this.props.rssi > -20
                             })}
                         />
-                    </Box>
+                    </Box>}
                     <button
                         onClick={this.handleConnecting}
                     >
@@ -78,6 +78,7 @@ class PeripheralTile extends React.Component {
 
 PeripheralTile.propTypes = {
     connectionSmallIconURL: PropTypes.string,
+    hideSignalStrength: PropTypes.bool,
     name: PropTypes.string,
     onConnecting: PropTypes.func,
     peripheralId: PropTypes.string,
