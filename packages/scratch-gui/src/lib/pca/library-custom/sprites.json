@@ -1,0 +1,235 @@
+[
+ {
+  "name": "Pet Bowl",
+  "tags": [
+   "pca assets",
+   "bowl",
+   "food",
+   "pets",
+   "things"
+  ],
+  "isStage": false,
+  "isPublic": true,
+  "costumes": [
+   {
+    "name": "Pet Bowl Blue",
+    "assetId": "3bf49fd22055fc5797fc57fb816109af",
+    "md5ext": "3bf49fd22055fc5797fc57fb816109af.svg",
+    "dataFormat": "svg",
+    "bitmapResolution": 1,
+    "rotationCenterX": 100,
+    "rotationCenterY": 75,
+    "tags": [
+     "pca assets",
+     "bowl",
+     "food",
+     "pets",
+     "things"
+    ]
+   },
+   {
+    "name": "Pet Bowl Red Spots",
+    "assetId": "64450f735140750edb537d528cef5663",
+    "md5ext": "64450f735140750edb537d528cef5663.svg",
+    "dataFormat": "svg",
+    "bitmapResolution": 1,
+    "rotationCenterX": 100,
+    "rotationCenterY": 75,
+    "tags": [
+     "pca assets",
+     "bowl",
+     "food",
+     "pets",
+     "things"
+    ]
+   },
+   {
+    "name": "Pet Bowl Green Stripes",
+    "assetId": "ea26b88bd1e38becdc79c7ff8e2fb4e1",
+    "md5ext": "ea26b88bd1e38becdc79c7ff8e2fb4e1.svg",
+    "dataFormat": "svg",
+    "bitmapResolution": 1,
+    "rotationCenterX": 100,
+    "rotationCenterY": 75,
+    "tags": [
+     "pca assets",
+     "bowl",
+     "food",
+     "pets",
+     "things"
+    ]
+   },
+   {
+    "name": "Pet Bowl Cream Zigzag",
+    "assetId": "b9afba1c7dd0a077ef8a5191cab0954d",
+    "md5ext": "b9afba1c7dd0a077ef8a5191cab0954d.svg",
+    "dataFormat": "svg",
+    "bitmapResolution": 1,
+    "rotationCenterX": 100,
+    "rotationCenterY": 75,
+    "tags": [
+     "pca assets",
+     "bowl",
+     "food",
+     "pets",
+     "things"
+    ]
+   }
+  ],
+  "sounds": [],
+  "variables": {},
+  "blocks": {}
+ },
+ {
+  "name": "Traffic Light",
+  "tags": [
+   "pca assets",
+   "traffic light",
+   "road",
+   "things"
+  ],
+  "isStage": false,
+  "isPublic": true,
+  "costumes": [
+   {
+    "name": "Traffic Light Off",
+    "assetId": "1e9759543dca989caa8879e01e4e7661",
+    "md5ext": "1e9759543dca989caa8879e01e4e7661.svg",
+    "dataFormat": "svg",
+    "bitmapResolution": 1,
+    "rotationCenterX": 70,
+    "rotationCenterY": 170,
+    "tags": [
+     "pca assets",
+     "traffic light",
+     "road",
+     "things"
+    ]
+   },
+   {
+    "name": "Traffic Light Red",
+    "assetId": "d5e7ada54cf79c4e48264fb0731646d2",
+    "md5ext": "d5e7ada54cf79c4e48264fb0731646d2.svg",
+    "dataFormat": "svg",
+    "bitmapResolution": 1,
+    "rotationCenterX": 70,
+    "rotationCenterY": 170,
+    "tags": [
+     "pca assets",
+     "traffic light",
+     "road",
+     "things"
+    ]
+   },
+   {
+    "name": "Traffic Light Red Amber",
+    "assetId": "7d779f02aceffa538a0dc626cf501f29",
+    "md5ext": "7d779f02aceffa538a0dc626cf501f29.svg",
+    "dataFormat": "svg",
+    "bitmapResolution": 1,
+    "rotationCenterX": 70,
+    "rotationCenterY": 170,
+    "tags": [
+     "pca assets",
+     "traffic light",
+     "road",
+     "things"
+    ]
+   },
+   {
+    "name": "Traffic Light Green",
+    "assetId": "f98edf923318a78f9cebbfcbb2bc7720",
+    "md5ext": "f98edf923318a78f9cebbfcbb2bc7720.svg",
+    "dataFormat": "svg",
+    "bitmapResolution": 1,
+    "rotationCenterX": 70,
+    "rotationCenterY": 170,
+    "tags": [
+     "pca assets",
+     "traffic light",
+     "road",
+     "things"
+    ]
+   },
+   {
+    "name": "Traffic Light Amber",
+    "assetId": "c464435b82fc5f3051f218ce813a5761",
+    "md5ext": "c464435b82fc5f3051f218ce813a5761.svg",
+    "dataFormat": "svg",
+    "bitmapResolution": 1,
+    "rotationCenterX": 70,
+    "rotationCenterY": 170,
+    "tags": [
+     "pca assets",
+     "traffic light",
+     "road",
+     "things"
+    ]
+   }
+  ],
+  "sounds": [],
+  "variables": {},
+  "blocks": {}
+ },
+ {
+  "name": "Crossing Light",
+  "tags": [
+   "pca assets",
+   "crossing",
+   "road",
+   "things"
+  ],
+  "isStage": false,
+  "isPublic": true,
+  "costumes": [
+   {
+    "name": "Crossing Light Off",
+    "assetId": "fe438b7f87885450bc877b6e59fffb9f",
+    "md5ext": "fe438b7f87885450bc877b6e59fffb9f.svg",
+    "dataFormat": "svg",
+    "bitmapResolution": 1,
+    "rotationCenterX": 70,
+    "rotationCenterY": 150,
+    "tags": [
+     "pca assets",
+     "crossing",
+     "road",
+     "things"
+    ]
+   },
+   {
+    "name": "Crossing Light Red Man",
+    "assetId": "5812cb24c9dcbebe08e296b6e352d886",
+    "md5ext": "5812cb24c9dcbebe08e296b6e352d886.svg",
+    "dataFormat": "svg",
+    "bitmapResolution": 1,
+    "rotationCenterX": 70,
+    "rotationCenterY": 150,
+    "tags": [
+     "pca assets",
+     "crossing",
+     "road",
+     "things"
+    ]
+   },
+   {
+    "name": "Crossing Light Green Man",
+    "assetId": "b9b9cf36ee91d960bb7306ceea57b131",
+    "md5ext": "b9b9cf36ee91d960bb7306ceea57b131.svg",
+    "dataFormat": "svg",
+    "bitmapResolution": 1,
+    "rotationCenterX": 70,
+    "rotationCenterY": 150,
+    "tags": [
+     "pca assets",
+     "crossing",
+     "road",
+     "things"
+    ]
+   }
+  ],
+  "sounds": [],
+  "variables": {},
+  "blocks": {}
+ }
+]

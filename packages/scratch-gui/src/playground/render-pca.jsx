@@ -6,6 +6,15 @@ import {PcaStorage} from '../lib/pca/pca-storage';
 import {setColorMode} from '../reducers/settings';
 import {detectColorMode} from '../lib/settings/color-mode/persistence';
 import pcaLibraryPacks from '../lib/pca/library-packs';
+import pcaLibraryCustom from '../lib/pca/library-custom';
+
+// The art packs (patch 13), then our own artwork (patch 14).
+const pcaLibrary = {
+    sprites: pcaLibraryPacks.sprites.concat(pcaLibraryCustom.sprites),
+    costumes: pcaLibraryPacks.costumes.concat(pcaLibraryCustom.costumes),
+    backdrops: pcaLibraryPacks.backdrops.concat(pcaLibraryCustom.backdrops),
+    sounds: pcaLibraryPacks.sounds.concat(pcaLibraryCustom.sounds)
+};
 
 /**
  * @param {HTMLElement} appTarget the element to render into.
@@ -48,7 +57,7 @@ export default (appTarget, config) => {
         backpackVisible: false,
         hideTutorialProjects: true,
         // Our art packs, merged into the sprite, costume and backdrop libraries.
-        dynamicAssets: pcaLibraryPacks,
+        dynamicAssets: pcaLibrary,
         isPlayerOnly,
         // PcaEditorHOC debounces autosave to 30 seconds after the last change;
         // upstream's own timer (from the first change) is pushed out of the way.

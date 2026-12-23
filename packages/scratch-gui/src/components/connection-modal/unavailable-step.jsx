@@ -12,10 +12,57 @@ import scratchLinkIcon from './icons/scratchlink.svg';
 
 import styles from './connection-modal.css';
 
+// Help for extensions that connect from the browser itself (the Robot Arm): nothing to install.
+const BrowserConnectionHelp = props => (
+    <div className={styles.scratchLinkHelp}>
+        <div className={styles.scratchLinkHelpStep}>
+            <div className={styles.helpStepNumber}>
+                {'1'}
+            </div>
+            <div className={styles.helpStepImage}>
+                <img
+                    className={styles.scratchLinkIcon}
+                    src={props.connectionSmallIconURL}
+                />
+            </div>
+            <div className={styles.helpStepText}>
+                <FormattedMessage
+                    defaultMessage="No install is needed. Use the Chrome browser on your Chromebook."
+                    description="Help for devices that connect straight from the browser, with no Scratch Link"
+                    id="gui.connection.unavailable.noInstallNeeded"
+                />
+            </div>
+        </div>
+        <div className={styles.scratchLinkHelpStep}>
+            <div className={styles.helpStepNumber}>
+                {'2'}
+            </div>
+            <div className={styles.helpStepImage}>
+                <img
+                    className={styles.scratchLinkIcon}
+                    src={bluetoothIcon}
+                />
+            </div>
+            <div className={styles.helpStepText}>
+                <FormattedMessage
+                    // eslint-disable-next-line @stylistic/max-len
+                    defaultMessage="Plug the device into your Chromebook with its USB cable, or turn on Bluetooth on the Chromebook. Then choose Try again."
+                    description="Help for devices that connect by USB cable or Bluetooth from the browser"
+                    id="gui.connection.unavailable.plugInOrBluetooth"
+                />
+            </div>
+        </div>
+    </div>
+);
+
+BrowserConnectionHelp.propTypes = {
+    connectionSmallIconURL: PropTypes.string
+};
+
 const UnavailableStep = props => (
     <Box className={styles.body}>
         <Box className={styles.activityArea}>
-            <div className={styles.scratchLinkHelp}>
+            {props.connectsInBrowser ? <BrowserConnectionHelp {...props} /> : <div className={styles.scratchLinkHelp}>
                 <div className={styles.scratchLinkHelpStep}>
                     <div className={styles.helpStepNumber}>
                         {'1'}
@@ -52,7 +99,7 @@ const UnavailableStep = props => (
                         />
                     </div>
                 </div>
-            </div>
+            </div>}
         </Box>
         <Box className={styles.bottomArea}>
             <Dots
@@ -95,6 +142,7 @@ const UnavailableStep = props => (
 );
 
 UnavailableStep.propTypes = {
+    connectsInBrowser: PropTypes.bool,
     onHelp: PropTypes.func,
     onScanning: PropTypes.func
 };

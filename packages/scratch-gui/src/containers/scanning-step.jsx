@@ -23,13 +23,14 @@ class ScanningStep extends React.Component {
         };
     }
     componentDidMount () {
-        this.props.vm.scanForPeripheral(this.props.extensionId);
+        // Listen before scanning: an extension that connects in the browser reports its list synchronously.
         this.props.vm.on(
             'PERIPHERAL_LIST_UPDATE', this.handlePeripheralListUpdate);
         this.props.vm.on(
             'PERIPHERAL_SCAN_TIMEOUT', this.handlePeripheralScanTimeout);
         this.props.vm.on(
             'USER_PICKED_PERIPHERAL', this.handleUserPickedPeripheral);
+        this.props.vm.scanForPeripheral(this.props.extensionId);
     }
     componentWillUnmount () {
         // @todo: stop the peripheral scan here
@@ -63,22 +64,27 @@ class ScanningStep extends React.Component {
         }
     }
     handleRefresh () {
-        this.props.vm.scanForPeripheral(this.props.extensionId);
+        // Clear the list before scanning, so a list reported synchronously isn't wiped.
         this.setState({
             scanning: true,
             peripheralList: []
         });
+        this.props.vm.scanForPeripheral(this.props.extensionId);
     }
     render () {
         return (
             <ScanningStepComponent
                 connectionSmallIconURL={this.props.connectionSmallIconURL}
+                connectsInBrowser={this.props.connectsInBrowser}
+                instructions={this.props.connectsInBrowser ? this.props.scanBeginMessage : null}
                 peripheralList={this.state.peripheralList}
                 phase={this.state.phase}
                 scanning={this.state.scanning}
                 title={this.props.extensionId}
                 onConnected={this.props.onConnected}
+                wifiAddressMessage={this.props.wifiAddressMessage}
                 onConnecting={this.props.onConnecting}
+                onConnectingAtAddress={this.props.onConnectingAtAddress}
                 onRefresh={this.handleRefresh}
                 onUpdatePeripheral={this.props.onUpdatePeripheral}
             />
@@ -88,9 +94,13 @@ class ScanningStep extends React.Component {
 
 ScanningStep.propTypes = {
     connectionSmallIconURL: PropTypes.string,
+    connectsInBrowser: PropTypes.bool,
     extensionId: PropTypes.string.isRequired,
     onConnected: PropTypes.func.isRequired,
     onConnecting: PropTypes.func.isRequired,
+    onConnectingAtAddress: PropTypes.func,
+    scanBeginMessage: PropTypes.node,
+    wifiAddressMessage: PropTypes.node,
     onUpdatePeripheral: PropTypes.func,
     vm: PropTypes.instanceOf(VM).isRequired
 };

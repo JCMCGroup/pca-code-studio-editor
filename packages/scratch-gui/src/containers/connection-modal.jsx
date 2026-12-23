@@ -18,6 +18,7 @@ class ConnectionModal extends React.Component {
             'handleCancel',
             'handleConnected',
             'handleConnecting',
+            'handleConnectingAtAddress',
             'handleDisconnect',
             'handleError',
             'handleHelp',
@@ -27,7 +28,8 @@ class ConnectionModal extends React.Component {
         this.state = {
             extension: extensionData.find(ext => ext.extensionId === props.extensionId),
             phase: props.vm.getPeripheralIsConnected(props.extensionId) ?
-                PHASES.connected : PHASES.scanning
+                PHASES.connected : PHASES.scanning,
+            errorMessage: null
         };
     }
     componentDidMount () {
@@ -40,14 +42,30 @@ class ConnectionModal extends React.Component {
     }
     handleScanning () {
         this.setState({
-            phase: PHASES.scanning
+            phase: PHASES.scanning,
+            errorMessage: null
         });
     }
     handleConnecting (peripheralId) {
-        this.props.vm.connectPeripheral(this.props.extensionId, peripheralId);
+        // Set the phase first: an extension that connects in the browser can report an error
+        // synchronously, and that error's phase must win over this one.
         this.setState({
             phase: PHASES.connecting
         });
+        // Keep this call synchronous inside the click: Web Serial and Web Bluetooth choosers need it.
+        this.props.vm.connectPeripheral(this.props.extensionId, peripheralId);
+        analytics.event({
+            category: 'extensions',
+            action: 'connecting',
+            label: this.props.extensionId
+        });
+    }
+    handleConnectingAtAddress (address) {
+        this.setState({
+            phase: PHASES.connecting
+        });
+        // Synchronous inside the click, like handleConnecting.
+        this.props.vm.connectPeripheralAtAddress(this.props.extensionId, address);
         analytics.event({
             category: 'extensions',
             action: 'connecting',
@@ -72,7 +90,20 @@ class ConnectionModal extends React.Component {
             this.props.onCancel();
         }
     }
-    handleError () {
+    handleError (data) {
+        if (this.state.extension && this.state.extension.connectsInBrowser) {
+            // No Scratch Link involved: every error is a real connection error with a readable message.
+            this.setState({
+                phase: PHASES.error,
+                errorMessage: (data && data.message) || null
+            });
+            analytics.event({
+                category: 'extensions',
+                action: 'connecting error',
+                label: this.props.extensionId
+            });
+            return;
+        }
         // Assume errors that come in during scanning phase are the result of not
         // having scratch-link installed.
         if (this.state.phase === PHASES.scanning || this.state.phase === PHASES.unavailable) {
@@ -101,6 +132,13 @@ class ConnectionModal extends React.Component {
         });
     }
     handleHelp () {
+        if (!this.state.extension || !this.state.extension.helpLink) {
+            // No help page yet: show the in-modal help step instead of opening a blank tab.
+            this.setState({
+                phase: PHASES.unavailable
+            });
+            return;
+        }
         window.open(this.state.extension.helpLink, '_blank');
         analytics.event({
             category: 'extensions',
@@ -141,6 +179,8 @@ class ConnectionModal extends React.Component {
                 connectionIconURL={this.state.extension && this.state.extension.connectionIconURL}
                 connectionSmallIconURL={this.state.extension && this.state.extension.connectionSmallIconURL}
                 connectionTipIconURL={this.state.extension && this.state.extension.connectionTipIconURL}
+                connectsInBrowser={!!(this.state.extension && this.state.extension.connectsInBrowser)}
+                errorMessage={this.state.errorMessage}
                 extensionId={this.props.extensionId}
                 name={this.state.extension && this.state.extension.name}
                 phase={this.state.phase}
@@ -150,9 +190,11 @@ class ConnectionModal extends React.Component {
                 useAutoScan={this.state.extension && this.state.extension.useAutoScan}
                 useExternalPeripheralList={this.props.useExternalPeripheralList}
                 vm={this.props.vm}
+                wifiAddressMessage={this.state.extension && this.state.extension.wifiAddressMessage}
                 onCancel={this.handleCancel}
                 onConnected={this.handleConnected}
                 onConnecting={this.handleConnecting}
+                onConnectingAtAddress={this.handleConnectingAtAddress}
                 onDisconnect={this.handleDisconnect}
                 onHelp={this.handleHelp}
                 onScanning={this.handleScanning}

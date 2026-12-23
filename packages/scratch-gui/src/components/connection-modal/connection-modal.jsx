@@ -65,15 +65,19 @@ ConnectionModalComponent.propTypes = {
     connectionIconURL: PropTypes.string,
     connectionSmallIconURL: PropTypes.string,
     connectionTipIconURL: PropTypes.string,
+    connectsInBrowser: PropTypes.bool,
+    errorMessage: PropTypes.string,
     name: PropTypes.node,
     onCancel: PropTypes.func.isRequired,
+    onConnectingAtAddress: PropTypes.func,
     onHelp: PropTypes.func.isRequired,
     phase: PropTypes.oneOf(Object.keys(PHASES)).isRequired,
     prescanMessage: PropTypes.node,
     scanBeginMessage: PropTypes.node,
     title: PropTypes.string.isRequired,
     useAutoScan: PropTypes.bool.isRequired,
-    useExternalPeripheralList: PropTypes.bool
+    useExternalPeripheralList: PropTypes.bool,
+    wifiAddressMessage: PropTypes.node
 };
 
 ConnectionModalComponent.defaultProps = {

@@ -132,8 +132,8 @@ class VirtualMachine extends EventEmitter {
         this.runtime.on(Runtime.PERIPHERAL_CONNECTED, () =>
             this.emit(Runtime.PERIPHERAL_CONNECTED)
         );
-        this.runtime.on(Runtime.PERIPHERAL_REQUEST_ERROR, () =>
-            this.emit(Runtime.PERIPHERAL_REQUEST_ERROR)
+        this.runtime.on(Runtime.PERIPHERAL_REQUEST_ERROR, data =>
+            this.emit(Runtime.PERIPHERAL_REQUEST_ERROR, data)
         );
         this.runtime.on(Runtime.PERIPHERAL_DISCONNECTED, () =>
             this.emit(Runtime.PERIPHERAL_DISCONNECTED)
@@ -283,6 +283,21 @@ class VirtualMachine extends EventEmitter {
      */
     connectPeripheral (extensionId, peripheralId) {
         this.runtime.connectPeripheral(extensionId, peripheralId);
+    }
+
+    /**
+     * Connect the extension's peripheral at an address the user typed (for example the Robot Arm's
+     * Wi-Fi address). Must be called synchronously from the user's click, like connectPeripheral.
+     * @param {string} extensionId - the id of the extension.
+     * @param {string} address - the address to connect to.
+     */
+    connectPeripheralAtAddress (extensionId, address) {
+        const extension = this.runtime.peripheralExtensions[extensionId];
+        if (extension && typeof extension.connectWifi === 'function') {
+            extension.connectWifi(address);
+        } else {
+            log.warn(`Extension '${extensionId}' cannot connect to an address.`);
+        }
     }
 
     /**
