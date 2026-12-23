@@ -196,6 +196,10 @@ class SeleniumHelper {
         // This is especially important on Windows, where Selenium directs JS console messages to stdout
         args.push('--autoplay-policy=no-user-gesture-required');
 
+        // CI machines have no GPU, and Chrome does not fall back to software WebGL unless told to.
+        // Without WebGL the editor shows only its "does not support WebGL" message.
+        args.push('--use-angle=swiftshader', '--enable-unsafe-swiftshader');
+
         chromeCapabilities.set('chromeOptions', {args});
         chromeCapabilities.setLoggingPrefs({
             performance: 'ALL'
