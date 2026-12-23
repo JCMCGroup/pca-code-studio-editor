@@ -4,6 +4,7 @@ import SeleniumHelper from '../helpers/selenium-helper';
 const {
     clickText,
     clickXpath,
+    elementIsVisible,
     findByText,
     findByXpath,
     getDriver,
@@ -168,7 +169,7 @@ describe('Menu bar settings', () => {
         const collapsibleMenus = ['Settings', 'File', 'Edit', 'Tutorials'];
         for (const menu of collapsibleMenus) {
             const settingsMenu = await findByText(menu, scope.menuBar);
-            expect(await settingsMenu.isDisplayed()).toBe(true);
+            await elementIsVisible(settingsMenu);
         }
     });
 });

@@ -10,13 +10,22 @@ const {
     getLogs,
     loadUri,
     rightClickText,
-    scope
+    scope,
+    waitForFrames
 } = new SeleniumHelper();
 
 // The costumes library is slow to load. Increase the timeout for these tests.
 jest.setTimeout(60_000);
 
 const uri = path.resolve(__dirname, '../../build/index.html');
+
+// The paint editor zooms to fit a costume once it has loaded, which makes this scrollbar appear.
+const LOADED_PAINT_EDITOR_XPATH =
+    '//*[contains(@class, "vertical-scrollbar-hitbox") and contains(@style, "display: block")]';
+
+// The paint editor enables these buttons once it has finished applying a change.
+const ENABLED_UNDO_XPATH = '//*[@role="button" and not(@disabled)]/img[@alt="Undo"]';
+const ENABLED_REDO_XPATH = '//*[@role="button" and not(@disabled)]/img[@alt="Redo"]';
 
 let driver;
 
@@ -92,11 +101,16 @@ describe('Working with costumes', () => {
 
         // Convert the first costume to bitmap.
         await clickText('costume1', scope.costumesTab);
+        await findByXpath(LOADED_PAINT_EDITOR_XPATH);
         await clickText('Convert to Bitmap', scope.costumesTab);
+        await findByXpath(ENABLED_UNDO_XPATH); // Conversion is finished
 
         // Make sure mode switches back to vector for vector costume.
         await clickText('costume2', scope.costumesTab);
+        await findByText('Convert to Bitmap', scope.costumesTab);
+        await waitForFrames(30); // Nothing on the page shows when the second costume has loaded
         await clickText('Convert to Bitmap', scope.costumesTab);
+        await findByXpath(ENABLED_UNDO_XPATH); // Conversion is finished
 
         // Make sure bitmap is saved by switching back and converting to vector.
         await clickText('Sounds');
@@ -113,11 +127,13 @@ describe('Working with costumes', () => {
         await loadUri(uri);
         await clickText('Costumes');
         await clickText('costume1', scope.costumesTab);
+        await findByXpath(LOADED_PAINT_EDITOR_XPATH);
         await clickText('Convert to Bitmap', scope.costumesTab);
-        await clickXpath('//img[@alt="Undo"]');
+        await clickXpath(ENABLED_UNDO_XPATH);
         await clickText('Convert to Bitmap', scope.costumesTab);
-        await clickXpath('//img[@alt="Undo"]');
-        await clickXpath('//img[@alt="Redo"]');
+        await clickXpath(ENABLED_UNDO_XPATH);
+        await findByText('Convert to Bitmap', scope.costumesTab); // Undo is finished
+        await clickXpath(ENABLED_REDO_XPATH);
         await clickText('Convert to Vector', scope.costumesTab);
         const logs = await getLogs();
         await expect(logs).toEqual([]);

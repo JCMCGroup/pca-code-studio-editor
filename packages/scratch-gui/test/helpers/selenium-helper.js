@@ -131,7 +131,8 @@ class SeleniumHelper {
             'getLogs',
             'loadUri',
             'rightClickText',
-            'uploadSound'
+            'uploadSound',
+            'waitForFrames'
         ]);
 
         this.Key = webdriver.Key; // map Key constants, for sending special keys
@@ -321,6 +322,69 @@ class SeleniumHelper {
     }
 
     /**
+     * Wait for the page to draw some frames. Unlike a fixed sleep, this also works when drawing is slow.
+     * @param {number} count The number of frames to wait for.
+     * @returns {Promise<void>} A promise that resolves when the frames have been drawn.
+     */
+    async waitForFrames (count) {
+        await this.driver.executeAsyncScript(`
+            const done = arguments[arguments.length - 1];
+            let remaining = arguments[0];
+            const onFrame = () => (remaining-- > 0 ? requestAnimationFrame(onFrame) : done());
+            onFrame();
+        `, count);
+    }
+
+    /**
+     * Wait for the blocks palette to stop scrolling. The scroll animation moves the palette on every frame, so it has
+     * finished once the palette stays in one place for several frames.
+     * @returns {Promise<void>} A promise that resolves when the palette is still.
+     */
+    async waitForPaletteScroll () {
+        await this.driver.executeAsyncScript(`
+            const done = arguments[arguments.length - 1];
+            const FRAMES = 10;
+            let lastPosition = null;
+            let stillFrames = 0;
+            const onFrame = () => {
+                const canvas = document.querySelector('.blocklyFlyout .blocklyBlockCanvas');
+                const position = canvas && canvas.getAttribute('transform');
+                stillFrames = position && position === lastPosition ? stillFrames + 1 : 0;
+                lastPosition = position;
+                if (stillFrames < FRAMES) {
+                    requestAnimationFrame(onFrame);
+                } else {
+                    done();
+                }
+            };
+            onFrame();
+        `);
+    }
+
+    /**
+     * Find an element and click it. If the page replaces the element between the two steps, or the element is still
+     * appearing or moving, try again until it can be clicked.
+     * @param {function(): Promise<webdriver.WebElement>} find A function that finds the element.
+     * @returns {Promise<void>} A promise that resolves when the element is clicked.
+     */
+    async findAndClick (find) {
+        const deadline = Date.now() + DEFAULT_TIMEOUT_MILLISECONDS;
+        for (;;) {
+            const el = await find();
+            try {
+                await el.click();
+                return;
+            } catch (e) {
+                const canRetry = e instanceof webdriver.error.StaleElementReferenceError ||
+                    e instanceof webdriver.error.ElementNotInteractableError ||
+                    e.message.startsWith('element click intercepted');
+                if (!canRetry || Date.now() > deadline) throw e;
+                await this.driver.sleep(50);
+            }
+        }
+    }
+
+    /**
      * Click an element by xpath.
      * @param {string} xpath The xpath to click.
      * @returns {Promise<void>} A promise that resolves when the element is clicked.
@@ -329,8 +393,7 @@ class SeleniumHelper {
         const outerError = new Error(`clickXpath failed with arguments:\n\txpath: ${xpath}`);
         try {
             await this.setTitle(`clickXpath ${xpath}`);
-            const el = await this.findByXpath(xpath);
-            return el.click();
+            await this.findAndClick(() => this.findByXpath(xpath));
         } catch (cause) {
             throw await enhanceError(outerError, cause, this.driver);
         }
@@ -368,8 +431,7 @@ class SeleniumHelper {
         const outerError = new Error(`clickText failed with arguments:\n\ttext: ${text}\n\tscope: ${scope}`);
         try {
             await this.setTitle(`clickText ${text}`);
-            const el = await this.findByText(text, scope);
-            return el.click();
+            await this.findAndClick(() => this.findByText(text, scope));
         } catch (cause) {
             throw await enhanceError(outerError, cause, this.driver);
         }
@@ -433,16 +495,13 @@ class SeleniumHelper {
      */
     async clickBlocksCategory (categoryText) {
         const outerError = new Error(`clickBlocksCategory failed with arguments:\n\tcategoryText: ${categoryText}`);
-        // The toolbox is destroyed and recreated several times, so avoid clicking on a nonexistent element and erroring
-        // out. First we wait for the block pane itself to appear, then wait 100ms for the toolbox to finish refreshing,
-        // then finally click the toolbox text.
         try {
             await this.setTitle(`clickBlocksCategory ${categoryText}`);
 
             const desiredCategoryContainer = this.scopeForCategoryText(categoryText);
             await this.clickXpath(`//${desiredCategoryContainer}`);
 
-            await this.driver.sleep(500); // Wait for scroll to finish
+            await this.waitForPaletteScroll();
         } catch (cause) {
             throw await enhanceError(outerError, cause);
         }
@@ -492,6 +551,7 @@ class SeleniumHelper {
             await this.driver.actions().sendKeys(key)
                 .perform();
             await this.driver.sleep(sleepTime);
+            await this.waitForFrames(2); // Menus move the focus on the next frame
         } catch (error) {
             throw new Error(`Failed to send key "${key}": ${error.message}`);
         }

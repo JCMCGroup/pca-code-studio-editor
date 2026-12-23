@@ -121,10 +121,13 @@ describe('Working with the blocks', () => {
         await el.sendKeys('list1');
         await clickButton('OK');
 
-        // Click the "add <thing> to list" block 3 times
+        // Click the "add <thing> to list" block 3 times, letting it finish each time
         await clickText('add', scope.blocksTab);
+        await findByText('length 1', scope.monitors);
         await clickText('add', scope.blocksTab);
+        await findByText('length 2', scope.monitors);
         await clickText('add', scope.blocksTab);
+        await findByText('length 3', scope.monitors);
         await clickText('list1', scope.blocksTab);
         await findByText('thing thing thing', scope.reportedValue); // Tooltip with result
 
