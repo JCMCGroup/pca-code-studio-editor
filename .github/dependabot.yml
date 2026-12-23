@@ -1,0 +1,15 @@
+# Security updates only: a limit of 0 turns off routine version updates.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: "build(deps)"
+    groups:
+      security:
+        applies-to: security-updates
+        patterns:
+          - "*"

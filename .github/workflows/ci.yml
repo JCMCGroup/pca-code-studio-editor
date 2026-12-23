@@ -97,6 +97,7 @@ jobs:
   preview:
     name: Preview
     needs: build
+    # PCA patch: only upstream publishes previews. Ours has no GitHub Pages site.
     # We don't want to give forks free reign to publish to our GitHub Pages, so run this job only if both:
     # - any workspace changed (otherwise there's no work to do)
     # - and either
@@ -105,6 +106,7 @@ jobs:
     # - and
     #   - it's not a Renovate branch (just to reduce noise)
     if: ${{
+        (github.repository == 'scratchfoundation/scratch-editor') &&
         (needs.build.outputs.any-workspace == 'true') &&
         (
           (!github.event.pull_request) ||
