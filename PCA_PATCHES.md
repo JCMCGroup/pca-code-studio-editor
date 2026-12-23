@@ -60,7 +60,8 @@ These differ from upstream too, so keep them in an upstream upgrade until upstre
 - **Integration tests.** `packages/scratch-gui/test/integration/` expects the placeholder sprite of patch 8 (one
   costume, no sounds) and adds a sound with `uploadSound` where a test needs one.
 - **GitHub Actions.** The preview site, contributor agreement, translation upload and debug workflows no longer
-  run by themselves; each is marked `PCA patch` in `.github/workflows/`. `.github/dependabot.yml` puts security
+  run by themselves; each is marked `PCA patch` in `.github/workflows/`. CI runs on pull requests
+  and `main` only. `.github/dependabot.yml` puts security
   updates in one pull request.
 
 ### The page config (patches 4–14)
