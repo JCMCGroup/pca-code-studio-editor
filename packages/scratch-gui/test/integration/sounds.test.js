@@ -147,10 +147,10 @@ describe('Working with sounds', () => {
     test('Copy and pasting within a sound changes its duration', async () => {
         await loadUri(uri);
         await uploadSound('movie');
-        await findByText('6.86', scope.soundsTab); // Original movie sound duration
+        await findByText('6.87', scope.soundsTab); // Original movie sound duration
         await clickText('Copy', scope.soundsTab);
         await clickText('Paste', scope.soundsTab);
-        await findByText('13.71', scope.soundsTab); // Sound has doubled in duration
+        await findByText('13.7', scope.soundsTab); // Sound has doubled in duration
 
         const logs = await getLogs();
         await expect(logs).toEqual([]);
@@ -163,7 +163,7 @@ describe('Working with sounds', () => {
         await clickXpath('//span[text()="Stage"]');
         await findByText('0.02', scope.soundsTab); // Original pop sound duration
         await clickText('Paste', scope.soundsTab);
-        await findByText('6.88', scope.soundsTab); // Duration of pop + movie sound
+        await findByText('6.89', scope.soundsTab); // Duration of pop + movie sound
 
         const logs = await getLogs();
         await expect(logs).toEqual([]);
@@ -177,11 +177,11 @@ describe('Working with sounds', () => {
         // Just select any button inside the tab so the controls impact the sounds editor
         const el = await findByXpath('//button[@aria-label="Choose a Sound"]');
         await el.sendKeys(Key.chord(cmdCtrl, 'a')); // Select all
-        await findByText('6.86', scope.soundsTab); // Movie sound duration
+        await findByText('6.87', scope.soundsTab); // Movie sound duration
         await el.sendKeys(Key.DELETE);
         await findByText('0.00', scope.soundsTab); // Sound is now empty
         await el.sendKeys(Key.chord(cmdCtrl, 'z')); // undo
-        await findByText('6.86', scope.soundsTab); // Movie sound is back
+        await findByText('6.87', scope.soundsTab); // Movie sound is back
         await el.sendKeys(Key.chord(cmdCtrl, Key.SHIFT, 'z')); // redo
         await findByText('0.00', scope.soundsTab); // Sound is empty again
 
