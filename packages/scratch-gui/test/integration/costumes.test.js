@@ -75,7 +75,7 @@ describe('Working with costumes', () => {
         await new Promise(resolve => setTimeout(resolve, 1000)); // Wait for duplication to finish
 
         // Make sure the duplicated costume is named correctly.
-        await clickText('costume3', scope.costumesTab);
+        await clickText('costume2', scope.costumesTab);
 
         const logs = await getLogs();
         await expect(logs).toEqual([]);
@@ -84,6 +84,11 @@ describe('Working with costumes', () => {
     test('Converting bitmap/vector in paint editor', async () => {
         await loadUri(uri);
         await clickText('Costumes');
+
+        // The default sprite has one costume, so make a second.
+        await rightClickText('costume1', scope.costumesTab);
+        await clickText('duplicate', scope.contextMenu);
+        await findByText('costume2', scope.costumesTab);
 
         // Convert the first costume to bitmap.
         await clickText('costume1', scope.costumesTab);

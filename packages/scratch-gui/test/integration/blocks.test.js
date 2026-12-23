@@ -15,7 +15,8 @@ const {
     loadUri,
     rightClickText,
     scope,
-    scopeForFlyoutBlock
+    scopeForFlyoutBlock,
+    uploadSound
 } = new SeleniumHelper();
 
 const uri = path.resolve(__dirname, '../../build/index.html');
@@ -46,9 +47,11 @@ describe('Working with the blocks', () => {
 
     test('Switching sprites updates the block menus', async () => {
         await loadUri(uri);
+        await uploadSound('movie');
+        await clickText('Code');
         await clickBlocksCategory('Sound');
-        // "Meow" sound block should be visible
-        await findByText('Meow', scope.blocksTab);
+        // "movie" sound block should be visible
+        await findByText('movie', scope.blocksTab);
         await clickText('Backdrops'); // Switch to the backdrop
         // Now "pop" sound block should be visible and motion blocks hidden
         await findByText('pop', scope.blocksTab);
@@ -178,9 +181,10 @@ describe('Working with the blocks', () => {
 
     test('Record option from sound block menu opens sound recorder', async () => {
         await loadUri(uri);
+        await uploadSound('movie');
         await clickText('Code');
         await clickBlocksCategory('Sound');
-        await clickText('Meow', scope.blocksTab); // Click "play sound <Meow> until done" block
+        await clickText('movie', scope.blocksTab); // Click "play sound <movie> until done" block
         await clickText('record'); // Click "record..." option in the block's sound menu
         // Access has been force denied, so close the alert that comes up
         await driver.sleep(1000); // getUserMedia requests are very slow to fail for some reason
@@ -196,8 +200,8 @@ describe('Working with the blocks', () => {
 
         // Rename the costume
         await clickText('Costumes');
-        await clickText('costume2', scope.costumesTab);
-        const el = await findByXpath("//input[@value='costume2']");
+        await clickText('costume1', scope.costumesTab);
+        const el = await findByXpath("//input[@value='costume1']");
         await el.sendKeys('newname');
         await el.sendKeys(Key.ENTER);
         // wait until the updated costume appears in costume item list panel
@@ -215,8 +219,8 @@ describe('Working with the blocks', () => {
 
         // Rename the costume
         await clickText('Costumes');
-        await clickText('costume2', scope.costumesTab);
-        const el = await findByXpath("//input[@value='costume2']");
+        await clickText('costume1', scope.costumesTab);
+        const el = await findByXpath("//input[@value='costume1']");
         await el.sendKeys('<NewCostume>');
         await el.sendKeys(Key.ENTER);
         // wait until the updated costume appears in costume item list panel
@@ -234,9 +238,9 @@ describe('Working with the blocks', () => {
     test('Adding costumes DOES update the default costume name in the toolbox', async () => {
         await loadUri(uri);
 
-        // By default, costume2 is in the costume tab
+        // By default, costume1 is in the costume tab
         await clickBlocksCategory('Looks');
-        await clickText('costume2', scope.blocksTab);
+        await clickText('costume1', scope.blocksTab);
 
         // Also check that adding a new costume does update the list
         await clickText('Costumes');
@@ -247,11 +251,11 @@ describe('Working with the blocks', () => {
         await clickXpath('//button[@aria-label="Paint"]');
         // wait until the new costume appears in costume item list panel
         await findByXpath("//div[contains(@class,'sprite-selector-item_is-selected_')]" +
-            "//div[contains(text(), 'costume3')]");
-        await clickText('costume3', scope.costumesTab);
+            "//div[contains(text(), 'costume2')]");
+        await clickText('costume2', scope.costumesTab);
         // Check that the menu has been updated
         await clickText('Code');
-        await clickText('costume3', scope.blocksTab);
+        await clickText('costume2', scope.blocksTab);
     });
 
     // Skipped because it was flakey on travis, but seems to run locally ok

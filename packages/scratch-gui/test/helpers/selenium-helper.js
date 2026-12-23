@@ -130,7 +130,8 @@ class SeleniumHelper {
             'getSauceDriver',
             'getLogs',
             'loadUri',
-            'rightClickText'
+            'rightClickText',
+            'uploadSound'
         ]);
 
         this.Key = webdriver.Key; // map Key constants, for sending special keys
@@ -326,6 +327,28 @@ class SeleniumHelper {
             await this.setTitle(`clickXpath ${xpath}`);
             const el = await this.findByXpath(xpath);
             return el.click();
+        } catch (cause) {
+            throw await enhanceError(outerError, cause, this.driver);
+        }
+    }
+
+    /**
+     * Upload a sound to the selected sprite, leaving the sounds tab open with the new sound selected.
+     * The default project's sprite has no sounds, so tests which need one must add it.
+     * @param {string} name The name of a WAV file in the fixtures directory, without its extension.
+     * @returns {Promise<void>} A promise that resolves when the sound is in the sounds tab.
+     */
+    async uploadSound (name) {
+        const outerError = new Error(`uploadSound failed with arguments:\n\tname: ${name}`);
+        try {
+            await this.clickText('Sounds');
+            const el = await this.findByXpath('//button[@aria-label="Choose a Sound"]');
+            await this.driver.actions().mouseMove(el)
+                .perform();
+            await this.driver.sleep(500); // Wait for thermometer menu to come up
+            const input = await this.findByXpath(`//${scopes.soundsTab}//input[@type="file"]`);
+            await input.sendKeys(path.resolve(__dirname, `../fixtures/${name}.wav`));
+            await this.findByXpath(`//${scopes.soundsTab}//input[@value="${name}"]`);
         } catch (cause) {
             throw await enhanceError(outerError, cause, this.driver);
         }

@@ -9,7 +9,8 @@ const {
     getDriver,
     getLogs,
     loadUri,
-    scope
+    scope,
+    uploadSound
 } = new SeleniumHelper();
 
 const uri = path.resolve(__dirname, '../../build/index.html');
@@ -29,7 +30,7 @@ describe('Working with backdrops', () => {
         await loadUri(uri);
 
         // Start on the sounds tab of sprite1 to test switching behavior
-        await clickText('Sounds');
+        await uploadSound('movie');
 
         // Add a backdrop without selecting the stage first to test switching
         await clickXpath('//button[@aria-label="Choose a Backdrop"]');
@@ -38,7 +39,7 @@ describe('Working with backdrops', () => {
         await clickText('Blue Sky'); // Adds the backdrop
 
         // Make sure the sprite is still selected, and that the tab has not changed
-        await clickText('Meow', scope.soundsTab);
+        await clickText('movie', scope.soundsTab);
 
         // Make sure the backdrop was actually added by going to the backdrops tab
         await clickXpath('//span[text()="Stage"]');
@@ -72,7 +73,7 @@ describe('Working with backdrops', () => {
         await loadUri(uri);
 
         // Start on the sounds tab of sprite1 to test switching behavior
-        await clickText('Sounds');
+        await uploadSound('movie');
 
         const buttonXpath = '//button[@aria-label="Choose a Backdrop"]';
         const surpriseXpath = `${buttonXpath}/following-sibling::div//button[@aria-label="Surprise"]`;
@@ -84,7 +85,7 @@ describe('Working with backdrops', () => {
         await clickXpath(surpriseXpath);
 
         // Make sure the sprite is still selected, and that the tab has not changed
-        await clickText('Meow', scope.soundsTab);
+        await clickText('movie', scope.soundsTab);
 
         const logs = await getLogs();
         await expect(logs).toEqual([]);
