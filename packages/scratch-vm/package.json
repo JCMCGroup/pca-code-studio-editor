@@ -80,12 +80,12 @@
     "scratch-translate-extension-languages": "1.0.7",
     "text-encoding": "0.7.0",
     "tslog": "4.11.0",
-    "uuid": "8.3.2"
+    "uuid": "11.1.1"
   },
   "devDependencies": {
     "@babel/core": "7.29.7",
     "@babel/preset-env": "7.29.7",
-    "adm-zip": "0.4.11",
+    "adm-zip": "0.6.1",
     "babel-loader": "9.2.1",
     "callsite": "1.0.0",
     "copy-webpack-plugin": "6.4.1",

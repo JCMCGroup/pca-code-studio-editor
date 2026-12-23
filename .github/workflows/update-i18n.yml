@@ -2,8 +2,7 @@ name: Update i18n
 
 on:
   workflow_dispatch: # Allows you to run this workflow manually from the Actions tab
-  schedule:
-    - cron: 0 0 * * * # daily at midnight UTC = 7-8pm US Eastern
+  # PCA patch: no schedule. This sends strings to the Scratch Foundation's Transifex, which needs their token.
 
 concurrency:
   group: '${{ github.workflow }}'

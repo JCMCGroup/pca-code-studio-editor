@@ -11,7 +11,8 @@ const {
     getLogs,
     loadUri,
     rightClickText,
-    scope
+    scope,
+    uploadSound
 } = new SeleniumHelper();
 
 const uri = path.resolve(__dirname, '../../build/index.html');
@@ -29,14 +30,14 @@ describe('Working with sounds', () => {
 
     test('Adding a sound through the library', async () => {
         await loadUri(uri);
-        await clickText('Sounds');
+        await uploadSound('movie');
 
         // Delete the sound
-        await rightClickText('Meow', scope.soundsTab);
+        await rightClickText('movie', scope.soundsTab);
         await driver.sleep(500); // Wait a moment for context menu; only needed for local testing
         await clickText('delete', scope.contextMenu);
 
-        // Add it back
+        // Add one from the library
         await clickXpath('//button[@aria-label="Choose a Sound"]');
         let el = await findByXpath("//input[@placeholder='Search']");
         await el.sendKeys('meow');
@@ -76,14 +77,14 @@ describe('Working with sounds', () => {
 
     test('Duplicating a sound', async () => {
         await loadUri(uri);
-        await clickText('Sounds');
+        await uploadSound('movie');
 
-        await rightClickText('Meow', scope.soundsTab);
+        await rightClickText('movie', scope.soundsTab);
         await clickText('duplicate', scope.contextMenu);
         await new Promise(resolve => setTimeout(resolve, 1000)); // Wait for error
 
         // Make sure the duplicated sound is named correctly.
-        await clickText('Meow2', scope.soundsTab);
+        await clickText('movie2', scope.soundsTab);
 
         const logs = await getLogs();
         await expect(logs).toEqual([]);
@@ -135,9 +136,9 @@ describe('Working with sounds', () => {
 
     test('Copy to new button adds a new sound', async () => {
         await loadUri(uri);
-        await clickText('Sounds');
+        await uploadSound('movie');
         await clickText('Copy to New', scope.soundsTab);
-        await clickText('Meow2', scope.soundsTab);
+        await clickText('movie2', scope.soundsTab);
 
         const logs = await getLogs();
         await expect(logs).toEqual([]);
@@ -145,11 +146,11 @@ describe('Working with sounds', () => {
 
     test('Copy and pasting within a sound changes its duration', async () => {
         await loadUri(uri);
-        await clickText('Sounds');
-        await findByText('0.85', scope.soundsTab); // Original meow sound duration
+        await uploadSound('movie');
+        await findByText('6.87', scope.soundsTab); // Original movie sound duration
         await clickText('Copy', scope.soundsTab);
         await clickText('Paste', scope.soundsTab);
-        await findByText('1.70', scope.soundsTab); // Sound has doubled in duration
+        await findByText('13.7', scope.soundsTab); // Sound has doubled in duration
 
         const logs = await getLogs();
         await expect(logs).toEqual([]);
@@ -157,12 +158,12 @@ describe('Working with sounds', () => {
 
     test('Can copy a sound from a sprite and paste into a sound on the stage', async () => {
         await loadUri(uri);
-        await clickText('Sounds');
-        await clickText('Copy', scope.soundsTab); // Copy the meow sound
+        await uploadSound('movie');
+        await clickText('Copy', scope.soundsTab); // Copy the movie sound
         await clickXpath('//span[text()="Stage"]');
         await findByText('0.02', scope.soundsTab); // Original pop sound duration
         await clickText('Paste', scope.soundsTab);
-        await findByText('0.87', scope.soundsTab); // Duration of pop + meow sound
+        await findByText('6.89', scope.soundsTab); // Duration of pop + movie sound
 
         const logs = await getLogs();
         await expect(logs).toEqual([]);
@@ -172,15 +173,15 @@ describe('Working with sounds', () => {
         const cmdCtrl = process.platform.includes('darwin') ? Key.COMMAND : Key.CONTROL;
 
         await loadUri(uri);
-        await clickText('Sounds');
+        await uploadSound('movie');
         // Just select any button inside the tab so the controls impact the sounds editor
         const el = await findByXpath('//button[@aria-label="Choose a Sound"]');
         await el.sendKeys(Key.chord(cmdCtrl, 'a')); // Select all
-        await findByText('0.85', scope.soundsTab); // Meow sound duration
+        await findByText('6.87', scope.soundsTab); // Movie sound duration
         await el.sendKeys(Key.DELETE);
         await findByText('0.00', scope.soundsTab); // Sound is now empty
         await el.sendKeys(Key.chord(cmdCtrl, 'z')); // undo
-        await findByText('0.85', scope.soundsTab); // Meow sound is back
+        await findByText('6.87', scope.soundsTab); // Movie sound is back
         await el.sendKeys(Key.chord(cmdCtrl, Key.SHIFT, 'z')); // redo
         await findByText('0.00', scope.soundsTab); // Sound is empty again
 
