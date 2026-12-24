@@ -57,9 +57,12 @@ These differ from upstream too, so keep them in an upstream upgrade until upstre
   whose parents are no longer maintained, and `hull.js` at 0.2.1 in `packages/scratch-render`: 0.2.2 to 1.0.9 can
   run code from their third argument, and the fixed 1.0.10 is not on npm. For the convex hull the renderer asks
   for, 0.2.1 gives the same result as 0.2.10.
+- **Query strings.** `packages/scratch-gui/src/lib/query-string.js` replaces the `query-string` package. Its fixed
+  versions use regular expressions that the browsers in `.browserslistrc` cannot all read, which would stop the
+  editor from loading in them.
 - **Integration tests.** `packages/scratch-gui/test/integration/` expects the placeholder sprite of patch 8 (one
   costume, no sounds) and adds a sound with `uploadSound` where a test needs one.
-- **GitHub Actions.** The preview site, contributor agreement, translation upload and debug workflows no longer
+- **GitHub Actions.** The preview site, contributor agreement, translation upload, Pages clean-up and debug workflows no longer
   run by themselves; each is marked `PCA patch` in `.github/workflows/`. CI runs on pull requests
   and `main` only. `.github/dependabot.yml` puts security
   updates in one pull request.

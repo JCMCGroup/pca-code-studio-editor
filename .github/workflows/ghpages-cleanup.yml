@@ -1,8 +1,7 @@
 name: GitHub Pages Cleanup
 
 on:
-  schedule:
-    - cron: 0 0 * * 6 # midnight on Saturdays
+  # PCA patch: no schedule. No previews are published here, and the job fails when gh-pages has no recent commits.
   workflow_dispatch:
 
 concurrency:
